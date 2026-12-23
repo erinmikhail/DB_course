@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Автопарк · Bask Rentals</title><link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/fleet.js"></script></head>
+<body><header class="top"><div class="wrap top-inner">
+  <a class="brand" href="/">BASK<span>.</span><small> RENTALS</small></a>
+  <nav aria-label="Разделы"><a href="/" aria-current="page">Автопарк</a><a href="/rental" >Оформление</a><a href="/return" >Возврат</a></nav>
+  <a class="api-link" href="/docs">Swagger ↗</a>
+</div></header><main class="wrap">
+<section class="hero" data-enter>
+  <div><h1>Автопарк</h1><p>Автомобили, тарифы и состояние парка.</p></div>
+  <button class="primary" id="open-car">＋ Добавить автомобиль</button>
+</section>
+<nav class="tabs" id="statuses" aria-label="Статус автомобиля">
+<button data-status="" aria-pressed="true">Все машины</button><button data-status="available">Свободны</button><button data-status="rented">В аренде</button><button data-status="maintenance">На ТО</button><button data-status="retired">Выведены</button>
+</nav>
+<div class="toolbar">
+  <label class="sr" for="search">Поиск</label><input id="search" type="search" placeholder="Марка, модель или госномер">
+  <label class="sr" for="class-filter">Класс</label><select id="class-filter"><option value="">Все классы</option></select>
+  <label class="sr" for="sort">Сортировка</label><select id="sort"><option value="name">По названию</option><option value="price">По цене</option><option value="newest">Сначала новые</option></select>
+</div>
+<p class="notice" role="status" id="notice"></p>
+<div class="list-meta" id="total"></div><div class="fleet-grid" id="cars"></div>
+<div class="pager"><button id="prev">← Назад</button><button id="next">Далее →</button></div>
+<dialog id="car-dialog"><form id="car-form"><h2>Добавить автомобиль</h2>
+  <div class="fields">
+    <label>Госномер<input name="license_plate" required minlength="3" maxlength="15"></label>
+    <label>Марка<input name="brand" required maxlength="50"></label>
+    <label>Модель<input name="model" required maxlength="50"></label>
+    <label>Год выпуска<input name="manufacture_year" required type="number" min="1990" max="2100"></label>
+    <label>Класс<select name="class_id" required></select></label>
+  </div>
+  <div class="hint" id="class-info"></div><p class="notice" data-error role="status"></p>
+  <div class="actions"><button type="button" class="close">Отмена</button><button class="primary">Добавить</button></div>
+</form></dialog>
+<dialog id="maintenance-dialog"><form id="maintenance-form">
+  <h2>Завершить обслуживание</h2><p id="maintenance-note"></p><p class="notice" data-error role="status"></p>
+  <div class="actions"><button type="button" class="close">Отмена</button><button class="primary">Вернуть в автопарк</button></div>
+</form></dialog></main></body></html>

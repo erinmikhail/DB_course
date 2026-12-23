@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Оформление · Bask Rentals</title><link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/rental.js"></script></head>
+<body><header class="top"><div class="wrap top-inner">
+  <a class="brand" href="/">BASK<span>.</span><small> RENTALS</small></a>
+  <nav aria-label="Разделы"><a href="/" >Автопарк</a><a href="/rental" aria-current="page">Оформление</a><a href="/return" >Возврат</a></nav>
+  <a class="api-link" href="/docs">Swagger ↗</a>
+</div></header><main class="wrap">
+<section class="hero" data-enter><div><h1>Оформление аренды</h1><p>Выберите автомобиль, клиента и дату возврата.</p></div></section>
+<p class="notice" id="notice" role="status"></p>
+<form id="rental-form" class="split">
+  <div class="stack">
+    <section class="panel"><h2>Автомобиль и срок</h2>
+      <label>Поиск автомобиля<input id="car-search" type="search" placeholder="Госномер, марка или модель"></label>
+      <label>Свободный автомобиль<select id="car" required></select></label>
+      <div class="fields"><label>Начало аренды<input id="start" type="date" disabled></label>
+      <label>Плановый возврат<input id="end" type="date" required></label></div>
+    </section>
+    <section class="panel"><h2>Клиент</h2>
+      <label class="check"><input type="checkbox" id="new-client"> Зарегистрировать нового клиента</label>
+      <div id="existing-client">
+        <label>Поиск по имени<input id="client-search" type="search" placeholder="Фамилия или имя"></label>
+        <label>Клиент<select id="client" required></select></label>
+      </div>
+      <fieldset id="client-fields" class="fields" disabled hidden>
+        <label>ФИО<input name="full_name" required maxlength="150"></label>
+        <label>Дата рождения<input type="date" name="birth_date" required></label>
+        <label>Паспорт<input name="passport" required maxlength="20"></label>
+        <label>Водительское удостоверение<input name="driver_license" required maxlength="20"></label>
+        <label>Эл. почта<input type="email" name="email" required maxlength="100"></label>
+        <label>Телефон<input type="tel" name="phone" required maxlength="20"></label>
+      </fieldset>
+    </section>
+    <section class="panel"><h2>Дополнительные опции</h2><div id="options"></div></section>
+  </div>
+  <aside class="panel summary"><h2>К оплате</h2><div id="price" class="price">—</div><p id="price-info"></p>
+    <label class="check"><input type="checkbox" required> Оплата получена полностью</label>
+    <button class="primary" id="book" disabled>Оформить договор</button>
+    <p class="notice" id="form-error" role="status"></p>
+    <a class="button" id="download" hidden>Скачать договор PDF ↓</a>
+  </aside>
+</form></main></body></html>

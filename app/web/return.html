@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>Возврат · Bask Rentals</title><link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/return.js"></script></head>
+<body><header class="top"><div class="wrap top-inner">
+  <a class="brand" href="/">BASK<span>.</span><small> RENTALS</small></a>
+  <nav aria-label="Разделы"><a href="/" >Автопарк</a><a href="/rental" >Оформление</a><a href="/return" aria-current="page">Возврат</a></nav>
+  <a class="api-link" href="/docs">Swagger ↗</a>
+</div></header><main class="wrap">
+<section class="hero" data-enter><div><h1>Возврат автомобиля</h1><p>Найдите договор и зафиксируйте состояние автомобиля.</p></div></section>
+<p class="notice" id="notice" role="status"></p>
+<div class="split">
+  <section class="panel"><h2>Действующие договоры</h2>
+    <label>Поиск<input id="search" type="search" placeholder="Номер договора, госномер или клиент"></label>
+    <div id="contracts" class="stack"></div>
+    <div class="pager"><button id="prev">← Назад</button><button id="next">Далее →</button></div>
+  </section>
+  <form class="panel summary" id="return-form"><h2>Акт возврата</h2>
+    <p id="selection">Выберите договор из списка.</p>
+    <fieldset id="return-fields" disabled>
+      <label>Состояние<select id="condition" aria-label="Состояние"><option value="true">Автомобиль исправен</option><option value="false">Требуется обслуживание</option></select></label>
+      <label>Описание состояния<textarea id="description" rows="3" maxlength="1000"></textarea></label>
+      <button class="primary">Принять автомобиль</button>
+    </fieldset>
+    <p class="notice" id="result" role="status"></p>
+  </form>
+</div></main></body></html>
